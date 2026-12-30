@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+export default mongoose.model('Service',new mongoose.Schema({provider:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},category:{type:String,enum:['machinery','farm-product','transport'],required:true},title:{type:String,required:true},description:String,price:Number,unit:String,location:String,contact:String,available:{type:Boolean,default:true}},{timestamps:true}));

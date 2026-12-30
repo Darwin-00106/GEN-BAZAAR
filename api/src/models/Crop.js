@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({farmer:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},name:{type:String,required:true},variety:String,description:String,quantity:{type:Number,min:0.01,required:true},unit:{type:String,enum:['kg','quintal','tonne','bag'],default:'kg'},price:{type:Number,min:0,required:true},imageUrl:String,locationName:String,coordinates:{type:{type:String,enum:['Point'],default:'Point'},coordinates:[Number]},status:{type:String,enum:['available','sold','hidden'],default:'available'}},{timestamps:true});
+schema.index({coordinates:'2dsphere'});export default mongoose.model('Crop',schema);

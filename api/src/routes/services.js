@@ -1,0 +1,3 @@
+import {Router} from 'express';import Service from '../models/Service.js';import {protect,roles} from '../middleware/auth.js';const r=Router();
+r.get('/',async(req,res,next)=>{try{const q={available:true};if(req.query.category)q.category=req.query.category;res.json({services:await Service.find(q).populate('provider','name location').sort({createdAt:-1})})}catch(e){next(e)}});
+r.post('/',protect,roles('provider'),async(req,res,next)=>{try{const b=req.body;if(!['machinery','farm-product','transport'].includes(b.category)||!b.title)return res.status(400).json({message:'Category and title required'});res.status(201).json({service:await Service.create({...b,provider:req.user.id})})}catch(e){next(e)}});export default r;
